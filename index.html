@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDKSWEETCO. - Time for a Treat</title>
+    <style>
+        /* ====================================
+           1. UI COLOR & FONT VARIABLES
+           ==================================== */
+        :root {
+            --brand-dark: #272522; /* Dark Brown/Coffee */
+            --brand-light: #FBF8F0; /* Creamy Off-White */
+            --accent-brown: #9E7467; /* Muted Brown */
+            --accent-orange: #C89F8D; /* Soft Copper/Caramel */
+            --highlight-green: #28a745; /* Success Green */
+
+            --font-size-base: 1rem;
+            --spacing-small: 1rem;
+            --spacing-medium: 1.5rem;
+            --spacing-large: 3rem;
+            --border-radius-soft: 12px;
+            --shadow-subtle: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --shadow-strong: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ====================================
+           2. BASE / UTILITIES
+           ==================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--brand-light); 
+            color: var(--brand-dark); 
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+        }
+        .container { max-width: 1100px; margin: var(--spacing-large) auto; padding: 0 1rem; }
+        h1, h2, h3 { font-weight: 700; color: var(--brand-dark); line-height: 1.2; margin-bottom: 0.5rem; }
+        
+        /* Section transitions */
+        .section { display: none; animation: fadeIn 0.5s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to opacity: 1; }
+        
+        /* Image Control */
+        .responsive-image { 
+            max-width: 100%; 
+            height: auto; 
+            display: block; 
+            object-fit: cover;
+        }
+
+        /* ====================================
+           3. PRIMARY NAV & HEADER
+           ==================================== */
+        .main-header-area {
+            background-color: white; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-image-tag { height: 50px; width: auto; }
+        
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .logo-text { 
+            display: block;
+            font-size: 1.3rem; 
+            font-weight: 800;
+            color: var(--accent-brown);
+            line-height: 1.1; 
+        }
+        .tagline { 
+            display: block;
+            font-size: 0.8rem; 
+            color: #666;
+            font-weight: 400;
+        }
+
+        .primary-nav { display: flex; align-items: center; gap: 1.5rem; }
+        .primary-nav a {
+            text-decoration: none;
+            color: var(--brand-dark);
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: color 0.2s;
+            text-transform: capitalize; 
+            border-bottom: 2px solid transparent;
+        }
+        .primary-nav a:hover, .primary-nav a.active-nav {
+            color: var(--accent-orange); 
+            border-bottom: 2px solid var(--accent-orange);
+        }
+
+        .sign-up-btn {
+            background-color: var(--accent-orange);
+            border: none;
+            color: white; 
+            padding: 0.75rem 1.75rem; 
+            font-weight: 600;
+            border-radius: 8px; 
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-left: var(--spacing-small); 
+            box-shadow: 0 4px 8px rgba(200, 159, 141, 0.5);
+        }
+        .sign-up-btn:hover {
+            background-color: var(--accent-brown);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-count { 
+            position: absolute; top: -8px; right: -15px; background-color: #DC3545; color: white; 
+            border-radius: 50%; padding: 2px 6px; font-size: 0.75rem; font-weight: bold; 
+        }
+        .cart-btn { position: relative; }
+
+        /* ====================================
+           4. CONTENT SECTIONS & CARDS
+           ==================================== */
+
+        .hero { 
+            background: var(--accent-brown); color: white; padding: var(--spacing-large); border-radius: var(--border-radius-soft); text-align: center; 
+            margin-bottom: var(--spacing-large); box-shadow: var(--shadow-strong);
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; color: white; }
+        .hero p { color: #f0e9e4; font-size: 1.1rem; }
+        
+        .info-box { 
+            background-color: #fcf6e6; border-left: 5px solid var(--accent-orange); padding: var(--spacing-medium); border-radius: 8px; 
+            margin: 1.5rem 0; 
+            box-shadow: var(--shadow-subtle);
+        }
+        .info-box h3 { color: var(--accent-brown); margin-bottom: 0.5rem; }
+        
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-medium); margin-top: var(--spacing-medium); }
+        
+        .product-card { 
+            background-color: #fff; border-radius: var(--border-radius-soft); overflow: hidden; box-shadow: var(--shadow-subtle); transition: transform 0.3s, box-shadow 0.3s; 
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); }
+        
+        .product-image { 
+            position: relative; /* For image carousel */
+            width: 100%; 
+            height: 200px; /* Fixed height for sizing consistency */
+            background: #e8e5ce; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 3rem; 
+            overflow: hidden;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* Image Carousel Styling */
+        .image-carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: var(--border-radius-soft) var(--border-radius-soft) 0 0;
+        }
+        .carousel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            border-radius: var(--border-radius-soft) var(--border-radius-soft) 0 0;
+        }
+        .carousel-image.active {
+            opacity: 1;
+        }
+
+        .product-info { padding: var(--spacing-medium); }
+        .product-name { color: var(--accent-brown); font-size: 1.3rem; margin-bottom: 0.4rem; }
+        .product-price { color: var(--accent-orange); font-size: 1.6rem; font-weight: 700; margin-top: 0.5rem; }
+        .batch-label { font-size: 0.85rem; color: #666; font-style: italic; margin-bottom: 0.8rem; }
+
+        /* Cart Items */
+        .cart-items { background-color: #fff; padding: var(--spacing-large); border-radius: var(--border-radius-soft); box-shadow: var(--shadow-subtle); }
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 1rem 0; 
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .qty-controls { display: flex; align-items: center; gap: 0.5rem; }
+        .empty-cart { 
+            background-color: #fff; 
+            padding: 3rem; 
+            border-radius: var(--border-radius-soft); 
+            text-align: center; 
+            color: #666;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        /* Admin */
+        .admin-login { 
+            background-color: #fff; 
+            padding: var(--spacing-large); 
+            border-radius: var(--border-radius-soft); 
+            max-width: 450px; 
+            margin: 2rem auto;
+            box-shadow: var(--shadow-strong);
+        }
+        .order-card { 
+            background-color: #fff; 
+            padding: var(--spacing-medium); 
+            border-radius: 8px; 
+            margin: 1rem 0; 
+            box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent-brown);
+        }
+        .batch-history-card {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid var(--accent-orange);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .notification-badge {
+            background-color: var(--highlight-green);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        /* ====================================
+           5. FORMS & BUTTONS
+           ==================================== */
+
+        .btn { 
+            width: 100%; background-color: var(--accent-orange); color: white; border: none; padding: 0.9rem 1rem; font-size: 1.05rem;
+            font-weight: 600; border-radius: 8px; cursor: pointer; transition: background-color 0.3s, transform 0.1s; text-transform: uppercase;
+            box-shadow: 0 3px 6px rgba(200, 159, 141, 0.4);
+        }
+        .btn:hover { background-color: var(--accent-brown); transform: translateY(-1px); }
+        .btn-success { background-color: var(--highlight-green); box-shadow: 0 3px 6px rgba(40, 167, 69, 0.4); }
+        .btn-success:hover { background-color: #218838; }
+        
+        .qty-btn { 
+            background-color: var(--accent-brown); color: white; border: none; width: 38px; height: 38px; border-radius: 50%; 
+            cursor: pointer; font-size: 1.2rem; transition: background-color 0.2s;
+        }
+        .qty-btn:hover { background-color: var(--accent-orange); }
+
+        .checkout-form { background-color: #fff; border-radius: var(--border-radius-soft); box-shadow: var(--shadow-subtle); padding: var(--spacing-large); max-width: 650px; margin: 0 auto; }
+        .form-group { margin-bottom: 1.75rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--accent-brown); }
+        .form-group input, .form-group textarea, .form-group select { 
+            width: 100%; padding: 0.9rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; 
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(200, 159, 141, 0.2);
+            outline: none;
+        }
+
+
+        /* ====================================
+           7. SUCCESS PAGE
+           ==================================== */
+        .success-box {
+            background-color: #fff;
+            color: var(--brand-dark);
+            padding: var(--spacing-large);
+            border-radius: var(--border-radius-soft);
+            text-align: center;
+            max-width: 550px;
+            margin: 3rem auto;
+            box-shadow: var(--shadow-strong);
+            border: 3px solid var(--highlight-green);
+        }
+        .success-box h2 {
+            font-size: 2.2rem;
+            color: var(--highlight-green);
+            margin-bottom: 1rem;
+        }
+        .receipt-summary {
+            background-color: #fcfcfc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: left;
+            border: 1px solid #eee;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px dotted #e8e8e8;
+        }
+        .receipt-row:last-child { border-bottom: none; }
+        .receipt-row strong {
+            color: var(--brand-dark);
+        }
+        .receipt-details {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        .success-next-steps {
+            border-top: 1px solid #ddd;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+        .success-next-steps strong {
+            color: var(--accent-brown);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .success-next-steps ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .success-next-steps li {
+            margin-bottom: 0.6rem;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* ====================================
+           6. RESPONSIVE ADJUSTMENTS
+           ==================================== */
+        @media (max-width: 768px) {
+            .container { margin: var(--spacing-medium) auto; padding: 0 0.5rem; }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 0.75rem; 
+                padding: 0.75rem 0.5rem;
+            }
+            .logo-area { width: 100%; justify-content: center; }
+            .logo-image-tag { height: 45px; } 
+
+            .primary-nav { 
+                flex-wrap: wrap; 
+                justify-content: center; 
+                gap: 0.7rem; 
+                width: 100%;
+            }
+            .primary-nav a { 
+                font-size: 0.9rem; 
+                padding: 0.4rem 0.2rem;
+            }
+            .sign-up-btn { 
+                margin-left: 0; 
+                padding: 0.5rem 1rem; 
+                font-size: 0.85rem;
+            }
+
+            .hero { padding: 2rem; }
+            .hero h1 { font-size: 1.8rem; }
+            .products-grid { 
+                grid-template-columns: 1fr; 
+                gap: 1.5rem;
+            }
+            .product-image { height: 160px; }
+            .product-info { padding: 1rem; }
+            
+            .cart-item {
+                flex-direction: column; 
+                align-items: flex-start;
+                gap: 0.75rem;
+                padding: 1rem 0;
+            }
+            .qty-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body id="body">
+    <div class="main-header-area">
+        <header class="header-content">
+            <div class="logo-area">
+                <img src="./idklogo.png" alt="IDKSweetCo. Logo" class="logo-image-tag">
+                
+                <div class="logo-text-group">
+                    <div class="logo-text">IDKSWEETCO.</div>
+                    <div class="tagline">time of a treat</div>
+                </div>
+            </div>
+            
+            <nav class="primary-nav">
+                <a href="javascript:void(0)" onclick="showSection('home', this)" data-section="home">Home</a>
+                <a href="javascript:void(0)" onclick="showSection('products', this)" data-section="products">Shop</a>
+                <a href="javascript:void(0)" onclick="showSection('howitworks', this)" data-section="howitworks">How It Works</a>
+                <a href="javascript:void(0)" onclick="showSection('cart', this)" class="cart-btn" data-section="cart">
+                    Cart <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="javascript:void(0)" onclick="showSection('admin')" class="sign-up-btn">Admin</a>
+            </nav>
+        </header>
+    </div>
+    <div class="container">
+        <div id="home" class="section active">
+            
+            <div class="hero">
+                <h1>🍫 IDKSWEETCO. ORDERING SYSTEM</h1>
+                <p>Fresh baked, worth the wait! Order your next batch now.</p>
+            </div>
+            <div class="info-box">
+                <h3>🎯 How Our Batch Ordering Works:</h3>
+                <ul style="margin-left: 1.5rem; line-height: 1.8; list-style: disc;">
+                    <li>Orders are processed per batch (See Shop for minimum requirements)</li>
+                    <li>Production time is typically 2-3 days *after* the batch is manually confirmed.</li>
+                    <li>We accept **GCash** payment or **Cash on Meetup**.</li>
+                    <li>Please note: All sales are final. **No cancellations allowed** once payment is received.</li>
+                </ul>
+            </div>
+            <button onclick="showSection('products', document.querySelector('[data-section=products]'))" class="btn" style="max-width: 350px; margin: 1rem auto 0; display: block;">VIEW TREATS & ORDER</button>
+        </div>
+
+        <div id="howitworks" class="section">
+            <h2 style="text-align: center; color: var(--accent-brown); margin-bottom: 2rem; font-size: 1.8rem;">📖 How Ordering Works</h2>
+            <div style="background-color: #fff; padding: 2.5rem; border-radius: var(--border-radius-soft); box-shadow: var(--shadow-subtle);">
+                <ol style="margin-left: 1.5rem; line-height: 2.5; list-style: decimal;">
+                    <li><strong>Order:</strong> Add your desired items to the cart and proceed to checkout.</li>
+                    <li><strong>Confirmation Email:</strong> Receive an email confirmation with your Order ID and payment details.</li>
+                    <li><strong>Pay:</strong> Follow the payment instructions (GCash or Cash on Meetup).</li>
+                    <li><strong>Wait for Batch:</strong> You will be notified when your product batch reaches the minimum and is confirmed.</li>
+                    <li><strong>Production:</strong> We will email you when baking starts (2-3 days cycle).</li>
+                    <li><strong>Ready:</strong> Receive an email notification when your fresh order is ready.</li>
+                    <li><strong>Pickup/Delivery:</strong> Collect your order based on your chosen shipping method.</li>
+                </ol>
+                
+                <div style="text-align:center; margin: 3rem 0 1rem; border-top: 1px solid #f0f0f0; padding-top: 2rem;">
+                    <img src="./2.png" alt="Brownies packaged with thank you stickers, showing final product" class="responsive-image" style="max-width: 450px; border-radius: 8px; box-shadow: var(--shadow-subtle);">
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 1rem;">All orders are carefully packed with a personal touch!</p>
+                </div>
+
+                <div class="info-box" style="margin-top: 2rem;">
+                    <strong>Important FAQs:</strong>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem; list-style: disc;">
+                        <li>**Batch Minimum:** If the minimum is not met, we'll notify you and hold your order until the next batch fills up.</li>
+                        <li>**Payment Options:** Only GCash or Cash on Meetup are accepted. Details are in the confirmation email.</li>
+                        <li>**Freshness Guarantee:** Products are baked per batch (max 1 day old upon release).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="products" class="section">
+            <h2 style="text-align: center; color: var(--accent-brown); margin-bottom: 2rem; font-size: 2rem;">Menu & Batch Status</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-carousel-container" onmouseover="startCarousel(1)" onmouseout="stopCarousel(1)">
+                            <img src="./1.png" alt="Close-up of bite-sized fudgy brownies" class="carousel-image active" id="img-1-view-1">
+                            <img src="./11.png" alt="The Ultimate Treat Box Packaging" class="carousel-image" id="img-1-view-2">
+                            <img src="./22.png" alt="Brownies packaging with 12x6x6 cm dimensions" class="carousel-image" id="img-1-view-3">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Fudgy Brownies (180 grams)</div>
+                        <p style="color: #666; margin: 0.5rem 0;">Bite-size, dense, rich, & perfectly fudgy!</p>
+                        <div class="batch-label">⏰ **Batch Minimum:** 15 orders | 📅 **Production:** 2-3 days</div>
+                        <div class="product-price">₱115</div>
+                        <button class="btn" onclick="addCart(1)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🧁</div>
+                    <div class="product-info">
+                        <div class="product-name">Mini Banana Muffins (11 pcs)</div>
+                        <p style="color: #666; margin: 0.5rem 0;">Soft, moist, and delightful for breakfast or dessert!</p>
+                        <div class="batch-label">⏰ **Batch Minimum:** 15 orders | 📅 **Production:** 2-3 days</div>
+                        <div class="product-price">₱60</div>
+                        <button class="btn" onclick="addCart(2)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cart" class="section">
+            <h2 style="text-align: center; color: var(--accent-brown); margin-bottom: 2rem; font-size: 2rem;">Your Order Basket</h2>
+            <div id="cartContent"></div>
+        </div>
+
+        <div id="checkout" class="section">
+            <h2 style="text-align: center; color: var(--accent-brown); margin-bottom: 2rem; font-size: 2rem;">Secure Checkout</h2>
+            <div class="checkout-form">
+                <div class="info-box" style="margin-bottom: 2.5rem;">
+                    <strong style="color: #DC3545;">⚠️ Finalizing Order:</strong> Please ensure all details are correct. **No cancellations or refunds** after placing the order.
+                </div>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email * (for batch and payment updates)</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Shipping Method *</label>
+                        <select id="shipping" required onchange="toggleShip()">
+                            <option value="">Select Method</option>
+                            <option value="Meetup">Meetup / Pickup</option> 
+                            <option value="Delivery">Lalamove / Courier (fee applies)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="addrDiv" style="display:none;">
+                        <label>Delivery Address *</label>
+                        <textarea id="address" rows="3" placeholder="Full address for courier booking"></textarea>
+                    </div>
+                    <div class="form-group" id="meetDiv" style="display:none;">
+                        <label>Meetup Location & Time</label>
+                        <input type="text" id="meetTime" placeholder="e.g., Monday 3PM at XYZ place">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Payment Method *</label>
+                        <select id="paymentMethod" required onchange="updatePaymentInfo()">
+                            <option value="">Select Method</option>
+                            <option value="GCash">GCash (Recommended for faster processing)</option> 
+                            <option value="Cash on Meetup">Cash on Meetup (for Meetup orders only)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Special Notes / Instructions (Optional)</label>
+                        <textarea id="notes" rows="2" placeholder="e.g., Allergen notes, special requests"></textarea>
+                    </div>
+                    <div id="summary"></div>
+                    <button type="submit" class="btn btn-success">Place Order & Receive Payment Instructions</button>
+                    <button type="button" onclick="showSection('cart', document.querySelector('[data-section=cart]'))" class="btn" style="background:#666; margin-top:1rem;">Back to Cart</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="success" class="section">
+            <div class="success-box">
+                <h2>🎉 Order Logged!</h2>
+                <p style="color: #444;">Thank you for your order! Your batch request is successfully logged and sent to our team.</p>
+                
+                <div class="receipt-summary" id="receipt"></div>
+                
+                <div class="success-next-steps">
+                    <strong>What Happens Next:</strong>
+                    <ul>
+                        <li id="paymentNextStep">1. Check your email for payment details.</li>
+                        <li>2. **Confirm your spot** by sending your payment confirmation (for GCash) via email.</li>
+                        <li>3. We will notify you when the batch is full and your baking starts (Production: 2-3 days).</li>
+                    </ul>
+                </div>
+
+                <button onclick="location.reload()" class="btn" style="max-width:300px; margin:1.5rem auto 0;">Continue Shopping</button>
+            </div>
+        </div>
+
+        <div id="admin" class="section">
+            <div id="adminLogin" class="admin-login">
+                <h2 style="color: var(--accent-brown);">Admin Access</h2>
+                <input type="password" id="adminPass" placeholder="Password" style="width:100%; padding:1rem; border:2px solid #e8e4d0; border-radius:8px; margin:1rem 0;">
+                <button onclick="adminLogin()" class="btn">Login</button>
+            </div>
+            <div id="adminPanel" style="display:none;">
+                <div style="background:var(--accent-brown); color:white; padding:1.5rem; border-radius:10px; margin-bottom:2rem; text-align:center;">
+                    <h2>Order Management</h2>
+                </div>
+                
+                <div style="background:#fff; padding:1.5rem; border-radius:10px; margin-bottom:2rem; border: 1px solid #ddd;">
+                    <h3 style="color:var(--accent-brown); margin-bottom:1rem;">📋 Batch History (Manual Tracking)</h3>
+                    <div id="batchHistory">No automatic tracking enabled. Use your Google Sheet.</div>
+                </div>
+
+                <button onclick="refresh()" class="btn" style="max-width:250px; margin:1rem auto 2rem; display: block;">🔄 Refresh Orders List</button>
+                <div id="ordersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // *** IMPORTANT: REPLACE THIS URL WITH YOUR DEPLOYED GOOGLE APPS SCRIPT URL ***
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx2Bzx-Bwe87eD8ISJ9FmZGqfJbcx0RN5YYvlyXMaRiuJ3UJz2r5rk_NDTo5mlHb4C0Sw/exec'; 
+        const ADMIN_PASSWORD = 'idksweetco2025';
+        const BATCH_SIZE = 15; // Kept this constant for product info, but unused for counting
+        
+        const products = [
+            {id:1, name:"Brownies (180 grams)", price:115, emoji:"🍫", type:"Brownie"},
+            {id:2, name:"Mini Banana Muffins (11 pcs)", price:60, emoji:"🧁", type:"Muffin"}
+        ];
+        
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let brownieCount = 0, muffinCount = 0; 
+        let batches = [];
+        let carouselIntervals = {};
+
+        updateCart();
+        updateBatch();
+
+        // --- Carousel Logic ---
+        function updateCarousel(cardId) {
+            const container = document.querySelector(`#products .product-card:nth-child(${cardId}) .image-carousel-container`);
+            if (!container) return;
+
+            const images = container.querySelectorAll('.carousel-image');
+            let activeIndex = [...images].findIndex(img => img.classList.contains('active'));
+            
+            images[activeIndex].classList.remove('active');
+            activeIndex = (activeIndex + 1) % images.length;
+            images[activeIndex].classList.add('active');
+        }
+
+        function startCarousel(cardId) {
+            // Check if the interval is already running to prevent duplicates
+            if (carouselIntervals[cardId]) return;
+            
+            // Set an interval to switch images every 2 seconds
+            carouselIntervals[cardId] = setInterval(() => updateCarousel(cardId), 2000);
+        }
+
+        function stopCarousel(cardId) {
+            clearInterval(carouselIntervals[cardId]);
+            delete carouselIntervals[cardId];
+            
+            // Reset to the first image when the mouse leaves
+            const container = document.querySelector(`#products .product-card:nth-child(${cardId}) .image-carousel-container`);
+            if (!container) return;
+            const images = container.querySelectorAll('.carousel-image');
+            images.forEach((img, index) => {
+                img.classList.remove('active');
+                if (index === 0) {
+                    img.classList.add('active');
+                }
+            });
+        }
+        // --- End Carousel Logic ---
+
+
+        // Initialize active section for navigation highlighting
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialSection = 'home';
+            const initialLink = document.querySelector(`[data-section=${initialSection}]`);
+            if (initialLink) initialLink.classList.add('active-nav');
+        });
+        
+        function addCart(id) {
+            const p = products.find(x => x.id === id);
+            const existing = cart.find(x => x.id === id);
+            if (existing) existing.qty++; else cart.push({...p, qty:1});
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('Added to Cart!');
+            updateCart();
+        }
+        
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+        }
+        
+        async function updateBatch() {
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const orders = await res.json();
+                
+                brownieCount = 0;
+                muffinCount = 0;
+                batches = [];
+                
+                const batchMap = {};
+                
+                orders.forEach(o => {
+                    const itemsString = o.items || ''; 
+                    
+                    const brownieMatch = itemsString.match(/Brownie[^x]*x\s*(\d+)/i);
+                    const muffinMatch = itemsString.match(/Muffin[^x]*x\s*(\d+)/i);
+                    
+                    if (brownieMatch) {
+                        brownieCount += parseInt(brownieMatch[1]);
+                    }
+                    if (muffinMatch) {
+                        muffinCount += parseInt(muffinMatch[1]);
+                    }
+                    
+                    if (o.batchId) {
+                        if (!batchMap[o.batchId]) {
+                            batchMap[o.batchId] = {
+                                id: o.batchId,
+                                type: o.batchType || 'Unknown',
+                                status: o.batchStatus || 'In Progress',
+                                createdDate: o.batchCreatedDate || o.date,
+                                orderCount: 0,
+                                notified: o.batchNotified === 'Yes'
+                            };
+                        }
+                        batchMap[o.batchId].orderCount++;
+                    }
+                });
+                
+                batches = Object.values(batchMap);
+                
+            } catch (e) {
+                console.error('Error fetching orders:', e);
+            }
+            
+            updateUI();
+        }
+        
+        function updateUI() {
+            const histDiv = document.getElementById('batchHistory');
+            if (histDiv) {
+                if (batches.length === 0) {
+                    histDiv.innerHTML = '<p style="color:#666; text-align:center;">No batches created yet. (Manual Tracking)</p>';
+                } else {
+                    histDiv.innerHTML = batches.map(b => `
+                        <div class="batch-history-card">
+                            <strong>${b.type} Batch #${b.id}</strong>
+                            ${b.notified ? '<span class="notification-badge" style="background-color:#6c757d;">Notified</span>' : ''}
+                            <br><small>Created: ${b.createdDate} | Orders: ${b.orderCount} | Status: ${b.status}</small>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+        
+        function renderCart() {
+            const div = document.getElementById('cartContent');
+            if (cart.length === 0) {
+                div.innerHTML = '<div class="empty-cart"><h3>Your Basket is Empty</h3><p style="margin-bottom: 2rem;">It looks like you haven\'t added any treats yet!</p><button onclick="showSection(\'products\', document.querySelector(\'[data-section=products]\'))" class="btn" style="max-width:300px; margin:0 auto;">Browse Our Menu</button></div>';
+                return;
+            }
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            div.innerHTML = `
+                <div class="cart-items">
+                    ${cart.map((item, i) => `
+                        <div class="cart-item">
+                            <div style="flex-grow: 1;">
+                                <div style="font-weight:700; color:var(--accent-brown); font-size: 1.1rem;">${item.emoji} ${item.name}</div>
+                                <div style="color:#666;">₱${item.price} per pack</div>
+                            </div>
+                            <div class="qty-controls" style="flex-shrink: 0; min-width: 150px;">
+                                <button class="qty-btn" onclick="changeQty(${i}, -1)">-</button>
+                                <span style="font-weight:bold; margin:0 1rem; font-size: 1.2rem;">${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+                                <button onclick="removeItem(${i})" style="background:#dc3545; color:white; border:none; padding:0.4rem 0.8rem; border-radius:5px; cursor:pointer; margin-left:1rem; font-size: 0.9rem;">Remove</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                    <div style="text-align:right; font-size:1.6rem; font-weight:700; color:var(--accent-brown); margin-top:2rem; padding-top:1.5rem; border-top:3px solid var(--accent-brown);">
+                        Total: <span style="color: var(--accent-orange);">₱${total}</span>
+                    </div>
+                </div>
+                <button onclick="showSection('checkout'); renderSum()" class="btn btn-success" style="margin-top: 1.5rem;">PROCEED TO CHECKOUT</button>
+            `;
+        }
+        
+        function changeQty(i, change) {
+            cart[i].qty += change;
+            if (cart[i].qty <= 0) cart.splice(i, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+            renderCart();
+        }
+        
+        function removeItem(i) {
+            if (confirm('Are you sure you want to remove this item?')) {
+                cart.splice(i, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCart();
+                renderCart();
+            }
+        }
+        
+        function toggleShip() {
+            const val = document.getElementById('shipping').value;
+            document.getElementById('addrDiv').style.display = val === 'Delivery' ? 'block' : 'none';
+            document.getElementById('meetDiv').style.display = val === 'Meetup' ? 'block' : 'none';
+
+            const paymentSelect = document.getElementById('paymentMethod');
+            const cashMeetupOption = Array.from(paymentSelect.options).find(opt => opt.value === 'Cash on Meetup');
+
+            if (val === 'Meetup') {
+                cashMeetupOption.disabled = false;
+            } else {
+                if (paymentSelect.value === 'Cash on Meetup') {
+                    paymentSelect.value = 'GCash'; 
+                }
+                cashMeetupOption.disabled = true;
+            }
+            updatePaymentInfo();
+        }
+        
+        function updatePaymentInfo() {
+            const paymentVal = document.getElementById('paymentMethod').value;
+            const shippingVal = document.getElementById('shipping').value;
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            
+            let paymentNote = '';
+            if (paymentVal === 'Cash on Meetup' && shippingVal !== 'Meetup') {
+                paymentNote = '<p style="color:#dc3545; font-weight:700; margin-top: 1rem;">⚠️ Cash on Meetup is only allowed for Meetup shipping. Please adjust.</p>';
+            } else if (paymentVal === 'Cash on Meetup') {
+                paymentNote = '<p style="color:var(--highlight-green); font-weight:700; margin-top: 1rem;">✅ Payment will be collected during Meetup.</p>';
+            } else if (paymentVal === 'GCash') {
+                paymentNote = '<p style="color:#ffc107; font-weight:700; margin-top: 1rem;">⚠️ GCash payment details will be sent via email. Your order is confirmed upon sending proof of payment.</p>';
+            }
+            
+            document.getElementById('summary').innerHTML = `
+                <div style="background:#f8f9fa; padding:1.5rem; border-radius:10px; margin:2rem 0; border: 1px solid #eee;">
+                    <h3 style="color:var(--accent-brown); margin-bottom:1rem; border-bottom: 1px dashed #ddd; padding-bottom: 0.5rem; font-size: 1.4rem;">Order Summary</h3>
+                    ${cart.map(i => `<div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size: 0.95rem;"><span>${i.name} x${i.qty}</span><span>₱${i.price * i.qty}</span></div>`).join('')}
+                    <div style="border-top:3px solid var(--accent-brown); margin-top:1.5rem; padding-top:1rem; display:flex; justify-content:space-between; font-weight:bold; font-size:1.6rem; color:var(--accent-brown);">
+                        <span>Order Total:</span><span style="color: var(--accent-orange);">₱${total}</span>
+                    </div>
+                    ${paymentNote}
+                </div>
+            `;
+        }
+        
+        function renderSum() {
+            updatePaymentInfo(); 
+        }
+
+        document.getElementById('checkoutForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const shippingVal = document.getElementById('shipping').value;
+            const paymentVal = document.getElementById('paymentMethod').value;
+
+            if (paymentVal === 'Cash on Meetup' && shippingVal !== 'Meetup') {
+                alert('Cash on Meetup is only available for Meetup orders. Please select GCash or change your Shipping method.');
+                return;
+            }
+
+            const submitBtn = e.submitter;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'PLACING ORDER...';
+
+            const orderId = 'ORD' + Date.now();
+            const itemsText = cart.map(x => `${x.name} x${x.qty}`).join(', ');
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            
+            const hasBrownie = cart.some(x => x.type === 'Brownie');
+            const hasMuffin = cart.some(x => x.type === 'Muffin');
+            
+            let batchId = '', batchType = '';
+            if (hasBrownie && !hasMuffin) {
+                batchId = 'B' + Date.now();
+                batchType = 'Brownie';
+            } else if (hasMuffin && !hasBrownie) {
+                batchId = 'M' + Date.now();
+                batchType = 'Muffin';
+            } else if (hasBrownie && hasMuffin) {
+                batchId = 'BM' + Date.now();
+                batchType = 'Mixed';
+            }
+
+            let meetupTimeOrLocation = 'N/A';
+            let addressDetails = 'N/A';
+
+            if (shippingVal === 'Meetup') {
+                meetupTimeOrLocation = document.getElementById('meetTime').value || 'Details pending';
+            } else if (shippingVal === 'Delivery') {
+                addressDetails = document.getElementById('address').value || 'Address pending';
+            }
+            
+            const data = {
+                orderId,
+                date: new Date().toLocaleString(),
+                customerName: document.getElementById('name').value,
+                customerPhone: document.getElementById('phone').value,
+                customerEmail: document.getElementById('email').value,
+                shippingMethod: shippingVal,
+                paymentMethod: paymentVal,
+                address: addressDetails,
+                meetupTime: meetupTimeOrLocation,
+                items: itemsText,
+                total: total,
+                instructions: document.getElementById('notes').value || 'None',
+                status: 'Pending',
+                batchId: batchId,
+                batchType: batchType,
+                batchStatus: 'In Progress',
+                batchCreatedDate: new Date().toLocaleString(),
+                batchNotified: 'No'
+            };
+            
+            showReceipt(data, total);
+            
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST', 
+                    mode: 'no-cors', 
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                console.log('Order submitted successfully');
+            } catch (error) {
+                console.error('Error submitting order:', error);
+                alert('There was an issue submitting your order. Please check your network and try again.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Place Order & Receive Payment Instructions';
+                return;
+            }
+            
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+            document.getElementById('checkoutForm').reset();
+            
+            await updateBatch();
+            
+            showSection('success');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Place Order & Receive Payment Instructions';
+        });
+        
+        function showReceipt(data, total) {
+            const receiptDiv = document.getElementById('receipt');
+
+            const orderSummary = `
+                <div class="receipt-row" style="font-size: 1.2rem; font-weight: bold; border-bottom: 2px solid var(--accent-brown);">
+                    <span>Order ID:</span><strong style="color: var(--accent-orange);">${data.orderId}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Customer:</span><span>${data.customerName}</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Shipping:</span><span>${data.shippingMethod}</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Payment:</span><strong>${data.paymentMethod}</strong>
+                </div>
+                ${data.shippingMethod === 'Meetup' ? 
+                    `<div class="receipt-details">**Pickup Details:** ${data.meetupTime}</div>` : 
+                    data.shippingMethod === 'Delivery' ?
+                    `<div class="receipt-details">**Delivery Address:** ${data.address}</div>` : ''
+                }
+                
+                <div style="border-top: 1px dashed #ddd; margin: 15px 0;"></div>
+
+                <div style="font-weight: bold; padding: 0.5rem 0; color: var(--accent-brown);">Items Ordered:</div>
+                <div class="receipt-details" style="margin-bottom: 10px;">
+                    ${data.items.split(',').map(item => `
+                        <div style="margin-left: 10px;">• ${item.trim()}</div>
+                    `).join('')}
+                </div>
+
+                <div class="receipt-row" style="font-size: 1.4rem; font-weight:bold; border-top: 2px solid var(--highlight-green);">
+                    <span>TOTAL:</span><strong style="color: var(--highlight-green);">₱${total}</strong>
+                </div>
+                ${data.batchId ? `<div class="receipt-details" style="margin-top: 10px; color: var(--accent-brown); font-weight: 500;">Batch ID: ${data.batchId}</div>` : ''}
+            `;
+
+            receiptDiv.innerHTML = orderSummary;
+            
+            const paymentNextStep = document.getElementById('paymentNextStep');
+            if (paymentNextStep) {
+                if (data.paymentMethod === 'Cash on Meetup') {
+                    paymentNextStep.innerHTML = '1. <strong>Cash on Meetup:</strong> Please prepare the exact amount for pickup/meetup.';
+                } else {
+                    paymentNextStep.innerHTML = '1. <strong>Check your email</strong> for GCash payment details (sent within the hour). Send proof of payment via email.';
+                }
+            }
+        }
+        
+        async function adminLogin() {
+            if (document.getElementById('adminPass').value === ADMIN_PASSWORD) {
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                await loadOrders();
+                await updateBatch();
+            } else alert('❌ Wrong password!');
+        }
+        
+        async function loadOrders() {
+            const div = document.getElementById('ordersList');
+            div.innerHTML = '<p style="text-align:center; padding: 2rem; color: #666;">Loading orders from Google Sheet...</p>';
+            
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const orders = await res.json();
+                
+                if (orders.length === 0) {
+                    div.innerHTML = '<div class="empty-cart" style="box-shadow: none;"><h3>No orders yet</h3></div>';
+                    return;
+                }
+                
+                const pending = orders.filter(o => o.status === 'Pending').length;
+                const completed = orders.filter(o => o.status === 'Completed').length;
+                
+                div.innerHTML = `
+                    <div style="background:#fff8f8; padding:1.2rem; border-radius:10px; margin:1rem 0; display:flex; justify-content:space-around; flex-wrap:wrap; gap:1rem; border: 1px solid #f0f0f0;">
+                        <div>**Total Orders:** <strong style="color: var(--brand-dark);">${orders.length}</strong></div>
+                        <div style="color:#DC3545;">**Pending:** <strong style="color: #DC3545;">${pending}</strong></div>
+                        <div style="color:#007bff;">**Completed:** <strong style="color: #007bff;">${completed}</strong></div>
+                    </div>
+                ` + orders.reverse().map(o => `
+                    <div class="order-card">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid #f0f0f0;">
+                            <div>
+                                <div style="font-weight:bold; color:var(--accent-brown); font-size: 1.1rem;">📦 Order ID: ${o.orderId}</div>
+                                <div style="color:#666; font-size:0.85rem;">${o.date}</div>
+                                ${o.batchId ? `<div style="color:var(--accent-orange); font-size:0.8rem; margin-top:0.3rem;">Batch ID: ${o.batchId} | Type: ${o.batchType}</div>` : ''}
+                            </div>
+                            <div style="padding:0.5rem 1rem; border-radius:20px; font-weight:bold; background:${o.status === 'Completed' ? '#007bff' : '#28a745'}; color:white; font-size: 0.9rem;">
+                                ${o.status || 'Pending'}
+                            </div>
+                        </div>
+                        <div style="margin:1rem 0;">
+                            <strong style="color:var(--accent-brown);">Items:</strong>
+                            <div style="color:#444; font-size: 0.95rem;">🛒 ${o.items}</div>
+                        </div>
+                        <div style="font-weight:bold; color:var(--accent-brown); font-size:1.3rem; margin-bottom: 1rem;">💰 ₱${o.total} | 💳 ${o.paymentMethod || 'N/A'}</div>
+                        <div style="padding-top:1rem; border-top:1px dashed #e8e4d0; line-height:1.4;">
+                            <strong style="color:var(--accent-brown);">Customer Details:</strong>
+                            <ul style="list-style: none; padding-left: 0; margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+                                <li>👤 ${o.customerName}</li>
+                                <li>📱 ${o.customerPhone}</li>
+                                ${o.customerEmail && o.customerEmail !== 'N/A' ? `<li>✉️ ${o.customerEmail}</li>` : ''}
+                                <li>**Shipping:** ${o.shippingMethod}</li>
+                                ${o.address && o.address !== 'N/A' ? `<li>📍 **Address:** ${o.address}</li>` : ''}
+                                ${o.meetupTime && o.meetupTime !== 'N/A' ? `<li>⌚ **Pickup:** ${o.meetupTime}</li>` : ''}
+                                ${o.instructions && o.instructions !== 'None' ? `<li>📋 **Notes:** ${o.instructions}</li>` : ''}
+                            </ul>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                div.innerHTML = '<div class="empty-cart" style="box-shadow: none;"><h3>⚠️ Error Loading Data</h3><p style="color:#dc3545;">Could not connect to the database.</p><button onclick="loadOrders()" class="btn" style="max-width:200px; margin:1rem auto;">Retry</button></div>';
+                console.error('Error loading orders:', e);
+            }
+        }
+        
+        async function refresh() {
+            await loadOrders();
+            await updateBatch();
+            alert('Orders and Batch history refreshed!');
+        }
+        
+        function showSection(id, element) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            document.querySelectorAll('.primary-nav a').forEach(a => a.classList.remove('active-nav'));
+            if (element) {
+                element.classList.add('active-nav');
+            } else if (id !== 'admin' && id !== 'checkout' && id !== 'success') {
+                 // Fallback for navigation links
+                const navElement = document.querySelector(`[data-section=${id}]`);
+                if(navElement) navElement.classList.add('active-nav');
+            }
+
+            if (id === 'cart') renderCart();
+            if (id === 'admin') {
+                document.getElementById('adminLogin').style.display = 'block';
+                document.getElementById('adminPanel').style.display = 'none';
+            }
+            if (id === 'products' || id === 'home') updateBatch();
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
